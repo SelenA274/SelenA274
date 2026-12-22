@@ -19,7 +19,6 @@ Most of my work is team projects, where I usually own the frontend and UI.
 - 🎓 Student at **Kinneret Academic College**
 - 📱 Currently building **[CarCare](https://github.com/SelenA274/CarCare)**, a smart car-management app in Flutter, where I handle frontend and app development
 - 🛍️ Built **VELO Beauty**, a full e-commerce platform: customer storefront, admin CRM, and REST API
-- 🍒 Delivered the frontend and UI of **[Golan Experience](https://github.com/SelenA274/golan-experience)**, a booking platform built in a three-person team
 - 🧪 Practising testing, CI and tooling in Python with pytest and Ruff
 
 ## 🛠️ Tech stack
@@ -104,15 +103,6 @@ Most of my work is team projects, where I usually own the frontend and UI.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SelenA274/SelenA274/output/overview-dark.svg">
   <img alt="GitHub activity and most used languages" src="https://raw.githubusercontent.com/SelenA274/SelenA274/output/overview-light.svg" width="100%">
-</picture>
-</div>
-
-## 🐍 Contribution snake
-
-<div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SelenA274/SelenA274/output/snake-dark.svg">
-  <img alt="Snake animation eating my contribution graph" src="https://raw.githubusercontent.com/SelenA274/SelenA274/output/snake-light.svg" width="100%">
 </picture>
 </div>
 
