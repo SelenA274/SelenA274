@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" role="img" aria-label="Selen Amasha - Full-Stack Web Developer, Flutter Mobile Developer, Student @ Kinneret Academic College">
+  <title>Selen Amasha</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1020"/>
+      <stop offset="1" stop-color="#111B33"/>
+    </linearGradient>
+    <linearGradient id="wv" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+    <radialGradient id="orb">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card"><rect width="1000" height="280" rx="22"/></clipPath>
+  </defs>
+  <style>
+    .orb { animation: float 14s ease-in-out infinite; }
+    .o2 { animation-duration: 18s; animation-direction: reverse; }
+    @keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-18px); } }
+    .hi { font: 500 18px 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #93A3BF; letter-spacing: 4px; opacity: 0; animation: rise 1s ease-out .1s forwards; }
+    .name { font: 700 60px 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #EEF3FC; letter-spacing: -1px; opacity: 0; animation: rise 1.2s ease-out .3s forwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .role { font: 500 23px 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #60A5FA; opacity: 0; animation: cycle 12s ease-in-out infinite; }
+    .r0 { animation-delay: 0s; }
+    .r1 { animation-delay: 4s; }
+    .r2 { animation-delay: 8s; }
+    @keyframes cycle {
+      0% { opacity: 0; transform: translateY(8px); }
+      4.0%, 28.3% { opacity: 1; transform: translateY(0); }
+      33.3%, 100% { opacity: 0; transform: translateY(-8px); }
+    }
+    .w1 { animation: drift 16s linear infinite; }
+    .w2 { animation: drift 11s linear infinite reverse; }
+    @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-1000px); } }
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="1000" height="280" fill="url(#bg)"/>
+    <circle class="orb" cx="180" cy="70" r="170" fill="url(#orb)"/>
+    <circle class="orb o2" cx="860" cy="120" r="190" fill="url(#orb)"/>
+    <path class="w1" d="M0 242 Q 250 216 500 242 T 1000 242 T 1500 242 T 2000 242 V 280 H 0 Z" fill="url(#wv)" opacity=".18"/>
+    <path class="w2" d="M0 254 Q 250 238 500 254 T 1000 254 T 1500 254 T 2000 254 V 280 H 0 Z" fill="url(#wv)" opacity=".38"/>
+    <text class="hi" x="500" y="82" text-anchor="middle">HI THERE, I&#8217;M</text>
+    <text class="name" x="500" y="146" text-anchor="middle">Selen Amasha</text>
+    <text class="role r0" x="500" y="186" text-anchor="middle">Full-Stack Web Developer</text>
+    <text class="role r1" x="500" y="186" text-anchor="middle">Flutter Mobile Developer</text>
+    <text class="role r2" x="500" y="186" text-anchor="middle">Student @ Kinneret Academic College</text>
+  </g>
+  <rect x=".5" y=".5" width="999" height="279" rx="22" fill="none" stroke="#1F2D4D"/>
+</svg>
