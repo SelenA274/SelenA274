@@ -3,7 +3,6 @@
 Run:  python scripts/build_assets.py
 """
 
-import math
 from pathlib import Path
 
 from theme import FONT, THEMES
@@ -13,49 +12,12 @@ T = THEMES["dark"]
 SERIF = "Georgia, 'Times New Roman', serif"
 
 
-def sprig(x, base, height, lean, opacity):
-    """One lavender stem: a curved line with pairs of buds that taper to the tip."""
-    tip_x, tip_y = x + lean, base - height
-    ctrl_x, ctrl_y = x, base - height * 0.55
-
-    def at(t):
-        px = (1 - t) ** 2 * x + 2 * (1 - t) * t * ctrl_x + t**2 * tip_x
-        py = (1 - t) ** 2 * base + 2 * (1 - t) * t * ctrl_y + t**2 * tip_y
-        return px, py
-
-    parts = [
-        f'<path d="M{x} {base} Q{ctrl_x} {ctrl_y:.1f} {tip_x} {tip_y}" fill="none" '
-        f'stroke="{T["accent2"]}" stroke-width="1.6" stroke-opacity=".55"/>'
-    ]
-    rows = 9
-    for i in range(rows):
-        f = i / (rows - 1)
-        t = 0.46 + 0.52 * f
-        px, py = at(t)
-        nx, ny = at(min(t + 0.02, 1))
-        angle = math.degrees(math.atan2(ny - py, nx - px)) + 90
-        size = 1 - 0.5 * f
-        fill = T["accent"] if i % 2 else T["accent2"]
-        for side in (-1, 1):
-            parts.append(
-                f'<ellipse cx="0" cy="{-6 * size:.1f}" rx="{4.2 * size:.1f}" ry="{8.5 * size:.1f}" fill="{fill}" '
-                f'transform="translate({px + side * 5 * size:.1f} {py:.1f}) rotate({angle + side * 34:.1f})"/>'
-            )
-    parts.append(f'<ellipse cx="{tip_x}" cy="{tip_y - 3}" rx="2.4" ry="5.5" fill="{T["accent"]}"/>')
-    return f'<g opacity="{opacity}">' + "".join(parts) + "</g>"
+def wave(y, amp):
+    """A wave twice the banner's width; one period is 1000 units, so a shift of 1000 loops cleanly."""
+    return f"M0 {y}Q250 {y - amp} 500 {y}T1000 {y}T1500 {y}T2000 {y}V260H0Z"
 
 
 def banner():
-    sprigs = "\n    ".join(
-        sprig(*s)
-        for s in [
-            (742, 270, 150, -34, 0.35),
-            (922, 270, 158, 30, 0.35),
-            (782, 270, 196, -22, 0.7),
-            (886, 270, 188, 24, 0.7),
-            (834, 270, 226, 4, 1),
-        ]
-    )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-label="Selen, Software Engineering Student">
   <title>Selen, Software Engineering Student</title>
   <defs>
@@ -67,16 +29,27 @@ def banner():
       <stop offset="0" stop-color="{T['accent2']}" stop-opacity=".26"/>
       <stop offset="1" stop-color="{T['accent2']}" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{T['accent2']}"/>
+      <stop offset="1" stop-color="{T['accent']}"/>
+    </linearGradient>
     <clipPath id="card"><rect width="1000" height="260" rx="18"/></clipPath>
   </defs>
+  <style>
+    .w1 {{ animation: drift 24s linear infinite; }}
+    .w2 {{ animation: drift 18s linear infinite reverse; }}
+    @keyframes drift {{ to {{ transform: translateX(-1000px); }} }}
+    @media (prefers-reduced-motion: reduce) {{ .w1, .w2 {{ animation: none; }} }}
+  </style>
   <g clip-path="url(#card)">
     <rect width="1000" height="260" fill="url(#bg)"/>
-    <circle cx="834" cy="130" r="250" fill="url(#glow)"/>
-    {sprigs}
+    <circle cx="820" cy="90" r="280" fill="url(#glow)"/>
+    <path class="w1" d="{wave(222, 34)}" fill="url(#wave)" opacity=".16"/>
+    <path class="w2" d="{wave(236, 22)}" fill="url(#wave)" opacity=".32"/>
   </g>
-  <text x="64" y="142" font-family="{SERIF}" font-size="92" fill="{T['text']}">Selen</text>
-  <rect x="68" y="168" width="56" height="2" rx="1" fill="{T['accent']}"/>
-  <text x="67" y="207" font-family="{FONT}" font-size="25" fill="{T['accent']}">Software Engineering Student</text>
+  <text x="64" y="122" font-family="{SERIF}" font-size="92" fill="{T['text']}">Selen</text>
+  <rect x="68" y="146" width="56" height="2" rx="1" fill="{T['accent']}"/>
+  <text x="67" y="184" font-family="{FONT}" font-size="25" fill="{T['accent']}">Software Engineering Student</text>
   <rect x=".5" y=".5" width="999" height="259" rx="18" fill="none" stroke="{T['border']}"/>
 </svg>
 """
@@ -113,7 +86,7 @@ def architecture():
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="376" viewBox="0 0 1000 376" role="img" aria-labelledby="title desc">
   <title id="title">VELO Beauty architecture</title>
-  <desc id="desc">The Storefront and the CRM Dashboard both call the Backend API over REST. The API pushes live stock updates to the Storefront over Socket.IO, stores data in MongoDB, keeps product images in Cloudinary and sends email codes with Nodemailer.</desc>
+  <desc id="desc">The Storefront and the CRM Dashboard both call the Backend API over REST. The API pushes live stock updates to the Storefront over Socket.IO, stores data in MongoDB, keeps product images in Cloudinary and sends login codes and order updates by email with Nodemailer.</desc>
   <style>
     text {{ font-family: {FONT}; text-anchor: middle; }}
     .c {{ font-size: 15px; font-weight: 600; fill: {T['muted']}; }}
@@ -140,7 +113,7 @@ def architecture():
   {chips}
   {node(770, 64, 200, 80, "MongoDB", ["application data"])}
   {node(770, 164, 200, 80, "Cloudinary", ["product images"])}
-  {node(770, 264, 200, 80, "Email", ["verification, 2FA codes"])}
+  {node(770, 264, 200, 80, "Email", ["codes, order updates"])}
   {edge(270, 410, 102, "REST")}
   {edge(410, 270, 146, "Socket.IO", "live stock", dashed=True)}
   {edge(270, 410, 282, "REST")}
@@ -193,7 +166,7 @@ def architecture_mobile():
   {vertical_edge(326, 304, 366)}
   {node(16, 366, 116, 96, "MongoDB", ["app data", "Mongoose"])}
   {node(142, 366, 116, 96, "Cloudinary", ["product", "images"])}
-  {node(268, 366, 116, 96, "Email", ["2FA codes", "Nodemailer"])}
+  {node(268, 366, 116, 96, "Email", ["codes, orders", "Nodemailer"])}
 </svg>
 """
 

@@ -1,29 +1,29 @@
-"""Shared near-black + lavender palette for every generated SVG (light and dark)."""
+"""Shared navy + sky-blue palette for every generated SVG (light and dark)."""
 
 THEMES = {
     "dark": {
-        "bg1": "#0F0C18",
-        "bg2": "#1B1530",
-        "accent": "#C4B5FD",
-        "accent2": "#A78BFA",
-        "text": "#F5F3FF",
-        "muted": "#A9A2C2",
-        "tile": "#181327",
-        "border": "#352C52",
+        "bg1": "#0A1020",
+        "bg2": "#111B33",
+        "accent": "#60A5FA",
+        "accent2": "#3B82F6",
+        "text": "#EEF3FC",
+        "muted": "#93A3BF",
+        "tile": "#0F1830",
+        "border": "#1F2D4D",
         "orb": 0.22,
-        "langs": ["#C4B5FD", "#8B5CF6", "#E9D5FF", "#A78BFA", "#6D5BA8", "#7C7694", "#A9A2C2"],
+        "langs": ["#60A5FA", "#3B82F6", "#93C5FD", "#2563EB", "#BFDBFE", "#64748B", "#94A3B8"],
     },
     "light": {
         "bg1": "#FFFFFF",
-        "bg2": "#F5F3FF",
-        "accent": "#6D28D9",
-        "accent2": "#8B5CF6",
-        "text": "#1E1633",
-        "muted": "#655D7D",
-        "tile": "#FAF8FF",
-        "border": "#DDD6FE",
+        "bg2": "#EEF3FB",
+        "accent": "#1D4ED8",
+        "accent2": "#3B82F6",
+        "text": "#0B1530",
+        "muted": "#5A6782",
+        "tile": "#F6F9FE",
+        "border": "#D8E2F2",
         "orb": 0.16,
-        "langs": ["#6D28D9", "#8B5CF6", "#A78BFA", "#4C1D95", "#C4B5FD", "#7C7694", "#CFC9E0"],
+        "langs": ["#1D4ED8", "#2563EB", "#3B82F6", "#1E3A8A", "#93C5FD", "#64748B", "#CBD5E1"],
     },
 }
 
