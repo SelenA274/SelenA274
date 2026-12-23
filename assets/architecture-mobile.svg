@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="478" viewBox="0 0 400 478" role="img" aria-label="VELO Beauty architecture">
+  <title>VELO Beauty architecture</title>
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif; text-anchor: middle; }
+    .t { font-size: 18px; font-weight: 600; fill: #F5F3FF; }
+    .s { font-size: 14px; fill: #A9A2C2; }
+    .m { font-size: 13.5px; fill: #C4B5FD; font-family: ui-monospace, Consolas, Menlo, monospace; }
+    .l { font-size: 14px; fill: #C4B5FD; text-anchor: start; }
+    .e { stroke: #C4B5FD; stroke-width: 1.6; fill: none; }
+    .live { stroke-dasharray: 5 5; animation: flow 1.2s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -20; } }
+    @media (prefers-reduced-motion: reduce) { .live { animation: none; } }
+  </style>
+  <rect x=".5" y=".5" width="399" height="477" rx="16" fill="#0F0C18" stroke="#352C52"/>
+  <rect x="16" y="16" width="176" height="96" rx="12" fill="#181327" stroke="#352C52"/><text x="104.0" y="48" class="t">Storefront</text><text x="104.0" y="72" class="s">Next.js</text><text x="104.0" y="93" class="s">for customers</text>
+  <rect x="208" y="16" width="176" height="96" rx="12" fill="#181327" stroke="#352C52"/><text x="296.0" y="48" class="t">CRM Dashboard</text><text x="296.0" y="72" class="s">Next.js</text><text x="296.0" y="93" class="s">for administrators</text>
+  <path d="M44 118V180" class="e"/><path d="M39 178L44 187L49 178Z" fill="#C4B5FD"/><text x="55" y="157" class="l">REST</text>
+  <path d="M116 186V124" class="e live"/><path d="M111 126L116 117L121 126Z" fill="#C4B5FD"/><text x="127" y="157" class="l">Live stock</text>
+  <path d="M296 118V180" class="e"/><path d="M291 178L296 187L301 178Z" fill="#C4B5FD"/><text x="307" y="157" class="l">REST</text>
+  <rect x="16" y="192" width="368" height="112" rx="12" fill="#181327" stroke="#A78BFA"/>
+  <text x="200" y="226" class="t">Backend API</text>
+  <text x="200" y="250" class="s">Node.js, Express, TypeScript, JWT auth</text>
+  <text x="200" y="282" class="m">/auth /users /product /cart /order</text>
+  <path d="M74 310V354" class="e"/><path d="M69 352L74 361L79 352Z" fill="#C4B5FD"/>
+  <path d="M200 310V354" class="e"/><path d="M195 352L200 361L205 352Z" fill="#C4B5FD"/>
+  <path d="M326 310V354" class="e"/><path d="M321 352L326 361L331 352Z" fill="#C4B5FD"/>
+  <rect x="16" y="366" width="116" height="96" rx="12" fill="#181327" stroke="#352C52"/><text x="74.0" y="398" class="t">MongoDB</text><text x="74.0" y="422" class="s">app data</text><text x="74.0" y="443" class="s">Mongoose</text>
+  <rect x="142" y="366" width="116" height="96" rx="12" fill="#181327" stroke="#352C52"/><text x="200.0" y="398" class="t">Cloudinary</text><text x="200.0" y="422" class="s">product</text><text x="200.0" y="443" class="s">images</text>
+  <rect x="268" y="366" width="116" height="96" rx="12" fill="#181327" stroke="#352C52"/><text x="326.0" y="398" class="t">Email</text><text x="326.0" y="422" class="s">2FA codes</text><text x="326.0" y="443" class="s">Nodemailer</text>
+</svg>
